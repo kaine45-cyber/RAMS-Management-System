@@ -1,0 +1,184 @@
+{
+  "info": {
+    "name": "RAMS - Project Resource Allocation",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Employees",
+      "item": [
+        {
+          "name": "Create Employee",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/employees",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employeeCode\": \"EMP100\",\n  \"fullName\": \"Pham Minh D\",\n  \"email\": \"minhd@company.com\",\n  \"role\": \"Java Developer\",\n  \"department\": \"FSOFT-Q3\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List Employees",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/employees"
+          }
+        },
+        {
+          "name": "Get Employee Workload",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/employees/1/workload"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "item": [
+        {
+          "name": "Create Project",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/projects",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectCode\": \"PRJ100\",\n  \"projectName\": \"Customer Portal\",\n  \"customer\": \"Acme\",\n  \"startDate\": \"2026-01-01\",\n  \"endDate\": \"2026-12-31\",\n  \"status\": \"ACTIVE\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List Projects",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/projects"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Allocations",
+      "item": [
+        {
+          "name": "Create Allocation 60%",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/allocations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employeeId\": 1,\n  \"projectId\": 1,\n  \"allocationPercent\": 60,\n  \"roleInProject\": \"Backend Developer\",\n  \"startDate\": \"2026-01-01\",\n  \"endDate\": \"2026-06-30\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Reject Allocation Over 100%",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/allocations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employeeId\": 1,\n  \"projectId\": 2,\n  \"allocationPercent\": 50,\n  \"roleInProject\": \"Backend Developer\",\n  \"startDate\": \"2026-07-01\",\n  \"endDate\": \"2026-12-31\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Reject Completed Project",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/allocations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employeeId\": 2,\n  \"projectId\": 3,\n  \"allocationPercent\": 20,\n  \"roleInProject\": \"Backend Developer\",\n  \"startDate\": \"2026-01-01\",\n  \"endDate\": \"2026-06-30\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Allocation",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/allocations/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employeeId\": 1,\n  \"projectId\": 1,\n  \"allocationPercent\": 40,\n  \"roleInProject\": \"Backend Developer\",\n  \"startDate\": \"2026-01-01\",\n  \"endDate\": \"2026-06-30\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Allocation",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/allocations/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reports",
+      "item": [
+        {
+          "name": "Utilization",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/reports/utilization"
+          }
+        },
+        {
+          "name": "Available",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/reports/available"
+          }
+        },
+        {
+          "name": "Overloaded",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/reports/overloaded"
+          }
+        }
+      ]
+    },
+    {
+      "name": "AI",
+      "item": [
+        {
+          "name": "Recommend",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/ai/recommend",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"Find Java Developer with at least 50% available\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Risk",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/ai/risk",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"Next sprint needs 2 Java Developer\"\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+target/
+.mvn/
+!.mvn/wrapper/
+*.class
+*.log
+*.jar
+*.war
+*.ear
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+docker-data/
+
+# Node / npm
+node_modules/
+dist/
+.npm-cache/
+*.err
+npm-debug.log*
+yarn-error.log*
