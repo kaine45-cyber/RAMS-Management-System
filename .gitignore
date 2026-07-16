@@ -13,10 +13,22 @@ target/
 Thumbs.db
 docker-data/
 
+# Codex / local assistant artifacts
+.agents/
+.codex/
+.codex-*/
+.codex-sample-dashboard/
+
 # Node / npm
 node_modules/
 dist/
+.angular/
 .npm-cache/
 *.err
 npm-debug.log*
 yarn-error.log*
+
+# Local screenshots / visual QA artifacts
+.shots/
+.shots*.png
+__screenshots__/
